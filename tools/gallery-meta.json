@@ -1,0 +1,42 @@
+{
+  "20261220-01.jpg": {
+    "title": "AT THE COUNTER",
+    "date": "2026.12.20"
+  },
+  "20261216-01.jpg": {
+    "title": "SPORTS SHOP",
+    "date": "2026.12.16"
+  },
+  "20261214-01.jpg": {
+    "title": "PINK CHRISTMAS",
+    "date": "2026.12.14",
+    "characters": [
+      "SAKI"
+    ]
+  },
+  "20261212-01.jpg": {
+    "title": "QUIET MOMENT",
+    "date": "2026.12.12"
+  },
+  "20261214-02.jpg": {
+    "title": "BLACK SANTA",
+    "date": "2026.12.14",
+    "characters": [
+      "SAKI"
+    ]
+  },
+  "20261212-02.jpg": {
+    "title": "PINK RIBBON",
+    "date": "2026.12.12",
+    "characters": [
+      "SAKI"
+    ]
+  },
+  "20261212-03.jpg": {
+    "title": "AT THE DESK",
+    "date": "2026.12.12",
+    "characters": [
+      "SAKI"
+    ]
+  }
+}
