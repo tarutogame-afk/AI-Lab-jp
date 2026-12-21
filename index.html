@@ -1,94 +1,78 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ETJQKCEZRX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-ETJQKCEZRX');
-  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI Lab_jp — かわいいを、AIで。AIクリエイターによる作品とキャラクターのポートフォリオ。">
-  <meta name="theme-color" content="#fffafb">
-  <title>AI Lab_jp | かわいいを、AIで。</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=23">
-  <script src="js/characters-data.js?v=4" defer></script>
-  <script src="js/works-data.js?v=2" defer></script>
-  <script src="js/votes.js?v=1" defer></script>
-  <script src="js/main.js?v=15" defer></script>
+  <meta name="description" content="AI Lab_jp — かわいいを、AIで。AIで制作したビジュアル作品のギャラリー。">
+  <meta name="theme-color" content="#f9f8f5">
+  <title>AI Lab_jp | Visual Gallery</title>
+  <link rel="stylesheet" href="css/gallery.css?v=2">
+  <script src="js/gallery-data.js?v=4" defer></script>
+  <script src="js/gallery.js?v=3" defer></script>
+  <script>
+    // Preserve existing production analytics without counting local previews.
+    if (location.hostname === 'tarutogame-afk.github.io') {
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments)}
+      gtag('js', new Date());
+      gtag('config', 'G-ETJQKCEZRX');
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-ETJQKCEZRX';
+      document.head.append(tag);
+    }
+  </script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="logo" href="#top" aria-label="AI Lab_jp ホーム">AI Lab<span>_jp</span></a>
-    <button class="menu-button" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="global-nav">
-      <span></span><span></span>
-    </button>
-    <nav class="global-nav" id="global-nav" aria-label="メインナビゲーション">
-      <a href="works.html">Works</a><a href="#characters">Characters</a><a href="#vote">Vote</a><a href="#sns">SNS</a>
-    </nav>
+  <a class="skip" href="#gallery">作品へ移動</a>
+  <header class="header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="AI Lab_jp ホーム">AI Lab<span>_jp</span></a>
+      <nav aria-label="メインナビゲーション">
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About / SNS</a>
+      </nav>
+    </div>
   </header>
-
-  <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-image" src="images/hero-main.jpg" alt="AI Lab_jpのメインキャラクター">
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-brand">
-        <h1 id="hero-title">AI Lab<span>_jp</span></h1>
-        <p class="hero-catch">かわいいを、AIで。</p>
+  <main class="shell">
+    <section class="intro" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow"><i></i> INDEPENDENT AI VISUAL STUDIO</p>
+        <h1 id="hero-title">Visual<span>.</span><br>Gallery.</h1>
+      </div>
+      <div class="intro-copy">
+        <p>かわいいを、AIで。</p>
+        <p>AIで描く、日常と想像のあいだ。</p>
+        <a href="#gallery" class="text-link">作品を見る <span aria-hidden="true">↘</span></a>
       </div>
     </section>
-
-    <section class="section home-works" aria-labelledby="home-works-title">
-      <div class="section-heading home-works-heading">
-        <div><p class="eyebrow">AI VISUAL COLLECTION</p><h2 id="home-works-title">WORKS</h2></div>
-        <p>かわいい、その一瞬を。</p>
+    <section id="gallery" class="gallery" aria-labelledby="gallery-heading">
+      <div class="gallery-heading">
+        <div><p class="eyebrow" data-gallery-season>CURRENT SEASON</p><h2 id="gallery-heading">Selected works</h2></div>
+        <p class="gallery-count"><span data-gallery-count>—</span> WORKS <span class="separator">/</span> <span data-gallery-order>NEWEST FIRST</span></p>
       </div>
-      <div class="home-works-grid" data-home-works></div>
-      <a class="home-works-link" href="works.html">VIEW ALL WORKS <span>→</span></a>
+      <div class="gallery-filters" data-gallery-filters hidden role="group" aria-label="シーズン・登場キャラクターで絞り込む"></div>
+      <div class="gallery-grid" data-gallery-grid></div>
+      <noscript>画像の一覧を表示するには JavaScript を有効にしてください。</noscript>
     </section>
-
-    <section class="section characters" id="characters" aria-labelledby="characters-title">
-      <div class="section-heading"><div><p class="eyebrow">MEET OUR MUSES</p><h2 id="characters-title">CHARACTERS</h2></div></div>
-      <div class="character-carousel-shell">
-        <button class="character-nav character-nav-prev" type="button" aria-label="前のキャラクターを表示" data-character-prev disabled>‹</button>
-        <div class="character-carousel" data-character-carousel tabindex="0" aria-label="キャラクター一覧">
-          <div class="character-grid" data-character-grid></div>
-        </div>
-        <button class="character-nav character-nav-next" type="button" aria-label="次のキャラクターを表示" data-character-next>›</button>
-      </div>
-      <a class="text-link characters-all-link" href="characters.html">VIEW ALL CHARACTERS <span>→</span></a>
-    </section>
-
-    <section class="vote" id="vote" aria-labelledby="vote-title">
-      <p class="eyebrow">PICK YOUR FAVORITE</p><h2 id="vote-title">CHARACTER<br><em>VOTE</em></h2>
-      <div class="vote-ranking" data-vote-ranking hidden>
-        <h3>CURRENT RANKING</h3>
-        <ol class="vote-ranking-list" data-vote-ranking-list aria-live="polite"></ol>
-      </div>
-      <p>あなたの「推し」を教えてください。<br>次の物語の主役になるかも。</p>
-      <a class="pill-button" href="characters.html">VIEW ALL CHARACTERS <span>♡</span></a>
-      <div class="ticker" aria-hidden="true"><span>VOTE FOR YOUR FAVORITE • VOTE FOR YOUR FAVORITE • </span></div>
-    </section>
-
-    <section class="section sns" id="sns" aria-labelledby="sns-title">
-      <p class="eyebrow">FOLLOW THE LAB</p><h2 id="sns-title">SNS</h2>
-      <div class="social-links">
-        <a href="https://www.tiktok.com/@aigravure" target="_blank" rel="noopener noreferrer"><span>TikTok</span><small>@aigravure</small><b>↗</b></a>
-        <a href="https://www.instagram.com/ailab55.jp" target="_blank" rel="noopener noreferrer"><span>Instagram</span><small>@ailab55.jp</small><b>↗</b></a>
-        <div class="social-item"><span>X / Twitter</span><small>COMING SOON</small><b>—</b></div>
+    <section id="about" class="about" aria-labelledby="about-heading">
+      <div><p class="eyebrow">ABOUT THE LAB</p><h2 id="about-heading">AI Lab<span>_jp</span></h2></div>
+      <div class="about-copy"><p>「かわいいを、AIで。」<br>AIを使って制作したビジュアル作品を公開しています。</p>
+        <div class="socials"><a href="https://x.com/AIKawaiiLab03" target="_blank" rel="noopener noreferrer">X <span>↗</span></a><a href="https://www.tiktok.com/@ailabjp0" target="_blank" rel="noopener noreferrer">TikTok <span>↗</span></a></div>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div><a class="logo footer-logo" href="#top">AI Lab<span>_jp</span></a><p>かわいいを、AIで。</p></div>
-    <div class="footer-meta"><a href="#top">BACK TO TOP ↑</a><p>© 2026 AI Lab_jp</p></div>
-  </footer>
+  <footer class="shell footer"><span>© 2026 AI Lab_jp</span><a href="#top">BACK TO TOP ↑</a></footer>
+  <dialog id="viewer" class="viewer" aria-label="作品の拡大表示">
+    <div class="viewer-inner">
+      <div class="viewer-top"><span class="viewer-brand">AI Lab_jp / GALLERY</span><button class="close" type="button" aria-label="閉じる">×</button></div>
+      <div class="viewer-stage">
+        <button class="prev arrow" type="button" aria-label="前の作品">‹</button>
+        <img class="viewer-image" alt="">
+        <button class="next arrow" type="button" aria-label="次の作品">›</button>
+      </div>
+      <div class="viewer-bottom"><div><h2 class="viewer-title"></h2><p class="viewer-date"></p></div><p class="viewer-count" aria-live="polite"></p></div>
+    </div>
+  </dialog>
 </body>
 </html>
