@@ -55,7 +55,7 @@
   function selectCharacter(name, returnToFilter=false) {
     const isArchive = name===archiveKey;
     visibleWorks = isArchive ? archive : name ? current.filter(work=>characters(work).includes(name)) : current;
-    heading.textContent = isArchive ? 'Archive' : 'Selected works';
+    heading.textContent = isArchive ? 'ARCHIVE' : 'SELECTED WORKS';
     seasonLabel.textContent = isArchive ? 'PREVIOUS SEASON' : 'CURRENT SEASON';
     orderLabel.textContent = isArchive ? '2026.08–09' : 'NEWEST FIRST';
     filterButtons.forEach((button,key)=>button.setAttribute('aria-pressed',String(name===key)));
